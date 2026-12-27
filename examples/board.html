@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Wonky Crayon as a still picture</title>
+<!-- The style on one sheet, drawn by the code it describes: gallery/board.jpg in English and gallery/board.zh.jpg in
+     Chinese. Open this file in a browser to see it drawn; nothing has to be built. The letters come from Google Fonts.
+     Required Notice: Copyright 2026 Yanjun Chen (https://battam1111.github.io)
+     The code is under PolyForm Noncommercial 1.0.0, the characters under CC BY-NC-ND 4.0: see LICENSE.md. -->
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@900&display=block" rel="stylesheet">
+<style>body { margin: 0; background: #111; } canvas { display: block; max-width: 100%; margin: 0 auto; }</style>
+<body>
+<script>window.SIZE ||= [1600, 1880];</script>
+<script src="../src/crayon.js"></script>
+<script src="../cast/leads.js"></script>
+<script src="../src/film.js"></script>
+<script src="../src/still.js"></script>
+<script>
+  'use strict';
+  const EN = {
+    name: ['Wonky Crayon', 132, '歪蜡笔', 1318, 76], line: ['Crayon on black card, crooked on purpose. A person is 人, an AI is a blue dot.', 29],
+    colours: ['Colours', ['card', 'cream', 'ochre', 'blue', 'rust', 'grey'], ['under everything', 'people, words', 'the one we mean', 'an AI, only that', 'crooked, wrong', 'ground, the rest']],
+    cast: ['Cast', ['standing', 'walking', 'arms up', 'three make 众, a crowd', 'an AI', 'several of them']],
+    props: ['Things and charts', ['a word, taken apart', 'as tall as the number', 'arrow', 'right', 'wrong', 'blocks, messages']],
+  }, ZH = {
+    name: ['歪蜡笔', 210, 'Wonky Crayon', 1080, 72], line: ['黑卡纸上的蜡笔画，线条故意画歪。人就是「人」字，AI 是蓝圆点。', 32],
+    colours: ['颜色', ['黑卡纸', '米白', '橙赭', '蓝', '红赭', '灰'], ['底', '人，正文', '正说着的那个', '只给 AI', '歪的，错的', '地面，不要紧的']],
+    cast: ['角色', ['站着', '走路', '举手', '叠成「众」', 'AI', '一群 AI']],
+    props: ['道具与图表', ['拆字讲', '柱子照真实高度', '箭头', '对', '错', '积木、消息']],
+  };
+
+  const { say, note, rule, column, arrow, tick, cross, dash, BAD, MUTE, SOFT } = still, small = (words, xs, y) => words.forEach((s, i) => note(s, xs[i], y, 27, SOFT, 'center'));
+  const board = T => () => {
+    // The name: 歪, "crooked", is 不, "not", sitting on 正, "straight".
+    glyph(g, '不', 226, 150, 170, C.ochre, 1, .15); glyph(g, '正', 196, 330, 170, C.cream, 1, .15);
+    const [name, size, also, x, less] = T.name; say(name, 400, 250, size, C.cream, { al: 'left' }); say(also, x, 240, less, C.ochre, { al: 'left' }); note(T.line[0], 408, 340, T.line[1], SOFT);
+
+    say(T.colours[0], 80, 520, 62, C.ochre, { al: 'left' });
+    [[C.ink, C.dim3], [C.cream, C.cream], [C.ochre, C.ochre], [C.blue, C.blue], [BAD, BAD], [C.dim, C.dim]].forEach(([value, col], i) => { const x = 178 + i * 249; column(x, 700, 196, 130, col, i * 5 + 1); note(`${T.colours[1][i]} ${value}`, x, 746, 25, C.cream, 'center'); note(T.colours[2][i], x, 782, 25, MUTE, 'center'); });
+
+    say(T.cast[0], 80, 896, 62, C.ochre, { al: 'left' }); const Y = 1190; rule(50, 1550, Y + 8, 15);
+    ren(g, { x: 170, y: Y, h: 216, look: [1, 0], seed: 2 }); ren(g, { x: 400, y: Y, h: 216, walk: .12, look: [1, 0], seed: 3 }); ren(g, { x: 620, y: Y, h: 216, arms: .9, up: .7, look: [1, -1], seed: 4 });
+    { const h = 122, d = 1.1 * h, heads = [-1, 1].map((s, i) => ren(g, { feet: [[906 + s * d / 2 - .49 * h, Y], [906 + s * d / 2 + .494 * h, Y]], h, look: [0, -1], seed: i + 5 }).T); ren(g, { feet: heads, h, col: C.ochre, look: [0, -1], seed: 7 }); }
+    agent(f, 1160, Y - 66, 62, { look: [1, 0] }); [[1330, 44], [1420, 44], [1375, 118], [1465, 118], [1510, 44]].forEach(([x, up], i) => agent(f, x, Y - up, 40, { look: [-1, 0], blink: i === 2 }));
+    small(T.cast[1], [170, 400, 620, 906, 1160, 1420], Y + 62);
+
+    say(T.props[0], 80, 1376, 62, C.ochre, { al: 'left' }); const Z = 1710; rule(50, 1550, Z + 8, 15);
+    practice(196, Z - 118, 224, 224, 1, C.dim, 5); txt(g, '人', 196, Z - 50, 186, C.cream);
+    [[470, 66, MUTE, '0.29'], [606, 190, C.ochre, '0.69']].forEach(([x, h, col, s], i) => { column(x, Z, 116, h, col, i * 9); say(s, x, i ? Z - h + 56 : Z - h - 18, 46, i ? C.ink : C.cream); }); dash([404, Z - 206], [690, Z - 206], 8, C.cream, 12);
+    arrow([760, Z - 120], [920, Z - 120], 22); tick(1006, Z - 126, 1.6, C.ochre); cross(1160, Z - 116, 1.3);
+    box(g, 1320, Z - 40, 184, 80, SOFT); box(g, 1320, Z - 118, 166, 76, C.ochre); box(g, 1320, Z - 192, 146, 72, C.cream); agent(f, 1486, Z - 56, 54, { look: [-1, -.6] });
+    small(T.props[1], [196, 540, 840, 1018, 1160, 1390], Z + 60);
+    note('© 2026 Yanjun Chen   battam1111.github.io', 1550, 1846, 24, MUTE, 'right');
+  };
+
+  pics({ '../gallery/board.jpg': { size: [1600, 1880], spot: [800, 800], draw: board(EN) }, '../gallery/board.zh.jpg': { size: [1600, 1880], spot: [800, 800], draw: board(ZH) } });
+  const words = JSON.stringify([EN, ZH]) + '0123456789.#';
+  window.READY = Promise.all([document.fonts.load('100px "ZCOOL KuaiLe"', words), document.fonts.load('900 50px "Noto Sans SC"', words)]).then(() => pic('../gallery/board.jpg'));
+</script>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Wonky Crayon on a web page</title>
+<!-- Every character of cast/essays.js on its stretch of the ground. Point at one and it does its act. Open this file in a
+     browser; nothing has to be built.
+     Required Notice: Copyright 2026 Yanjun Chen (https://battam1111.github.io)
+     The code is under PolyForm Noncommercial 1.0.0, the characters under CC BY-NC-ND 4.0: see LICENSE.md. -->
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); align-content: center; gap: 36px 0; background: light-dark(#fdfdfb, #1b1916); }
+  canvas { display: block; width: 100%; height: 170px; }
+  @media (min-width: 500px) { .wide { grid-column: span 2; } }
+</style>
+<script src="../src/crayon.js"></script>
+<script src="../cast/leads.js"></script>
+<script src="../src/page.js"></script>
+<script src="../cast/essays.js"></script>
+<body>
+<script>
+  const ACT = 2.2, dark = matchMedia('(prefers-color-scheme: dark)'), calm = matchMedia('(prefers-reduced-motion: reduce)'), rest = [];
+
+  for (const [name, who] of Object.entries(Crayon.CAST)) {
+    const cv = document.body.appendChild(document.createElement('canvas')), g = cv.getContext('2d'); cv.title = name; if (who.own) cv.className = 'wide'; let from = 0;
+
+    const paint = now => {
+      if (!Crayon.studio.ready()) return requestAnimationFrame(paint); // the shader is still being compiled
+      const W = cv.clientWidth, H = cv.clientHeight, r = Math.min(devicePixelRatio, 2), w = Math.round(W * r), h = Math.round(H * r); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      const t = from ? (now - from) / 1000 : 0, u = t < ACT ? t / ACT : 0; // how far the act has got; at 0 it stands still
+      Crayon.studio({ g, w, h, r, ink: Crayon.INKS[dark.matches ? 'dark' : 'light'] }, p => {
+        const k = H / 142, y = H - 20 * k; if (!who.own) p.flat(0, W, y); // the ground, unless the character brings its own
+        for (const layer of [p.A, p.B]) { layer.translate(W / 2, y); layer.scale(k, k); }
+        who(p, u, t, W / 2 / k);
+      }, Math.floor(t * 8) % 6); // another drawing of the same lines, eight times a second
+      if (u) requestAnimationFrame(paint); else from = 0;
+    };
+
+    cv.addEventListener('pointerenter', () => { if (!from && !calm.matches) { from = performance.now() - 1; requestAnimationFrame(paint); } });
+    rest.push(paint); requestAnimationFrame(paint); // not before all of them are there and have their width
+  }
+  for (const e of [dark, window]) e.addEventListener(e === dark ? 'change' : 'resize', () => rest.forEach(paint => paint()));
+</script>
