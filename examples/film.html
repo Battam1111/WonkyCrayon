@@ -21,10 +21,10 @@
 
   film({
     dur: DUR,
-    cam: t => { const [x, y] = shake(t, HIT, 9); return { x: W / 2 + x, y: -170 + y, z: 1 }; }, // the ground is at y = 0
+    cam: t => { const [x, y] = shake(t, HIT, 9); return { x: 600 + x, y: -170 + y, z: 1 }; }, // the ground is at y = 0; the scene is 1200 wide and stays in the middle of a larger frame
     draw(t) {
       const n = two(t), late = t > HIT, dy = lerp(-560, 0, E.in2(seg(t, HIT - .42, HIT))); // n: characters move on twos
-      ground(W / 2);
+      ground(600);
 
       // "Straight", written stroke by stroke; then "not" falls on it, and both lean over.
       g.save(); g.translate(X + 40, 0); g.rotate(tilt(t)); g.translate(-X - 40, 0);
@@ -37,11 +37,11 @@
       ren(g, { x: 122, y: 0, h: 186, hop: jump(n, HIT, 34), arms: late ? E.back(seg(n, HIT, HIT + .25)) * .8 : 0, up: .9, look: t > HIT - .1 ? [.9, -.8] : [1, .1], blink: blinkAt(t, 3), seed: 3 });
       agent(f, 540, -38 - jump(n, HIT, 40), 38, { look: t > 1.6 && t < HIT ? [-.6, -1] : [-1, -.35], blink: late ? t < HIT + .16 : blinkAt(t, 8) });
 
-      label('歪蜡笔', 894, 236, 176, seg(t, HIT + .7, HIT + .92));
-      label('Wonky Crayon', 894, 340, 76, seg(t, HIT + 1.15, HIT + 1.35), C.ochre);
+      label('歪蜡笔', W / 2 + 294, H / 2 - 14, 176, seg(t, HIT + .7, HIT + .92));
+      label('Wonky Crayon', W / 2 + 294, H / 2 + 90, 76, seg(t, HIT + 1.15, HIT + 1.35), C.ochre);
 
       // The end is the beginning: the AI comes so near that nothing else is left, and goes back to its place.
-      const at = [540, 382]; iris(t, DUR, at, at, 38); iris(t, 0, at, at, 38);
+      const at = [W / 2 - 60, H / 2 + 132]; iris(t, DUR, at, at, 38); iris(t, 0, at, at, 38);
     },
   });
 
