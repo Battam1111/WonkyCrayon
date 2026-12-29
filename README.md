@@ -47,7 +47,7 @@ Plain JavaScript, with nothing to install and nothing to build. Three pages draw
 | [`src/still.js`](src/still.js) | still pictures: columns, arrows, titles |
 | [`src/page.js`](src/page.js) | drawings on a web page, transparent, for either theme |
 | [`cast/leads.js`](cast/leads.js) | the two leads: `ren`, the person, and `agent`, the AI |
-| [`cast/essays.js`](cast/essays.js) | fourteen more, most of them an essay in one gesture |
+| [`cast/essays.js`](cast/essays.js) | fifteen more, most of them an essay in one gesture |
 
 A film is one function of time. The same moment always gives the same frame, so it can play in a page or be written out
 frame by frame:
