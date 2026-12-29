@@ -1,5 +1,5 @@
 /*!
-Required Notice: Copyright 2026 Yanjun Chen (https://battam1111.github.io)
+Required Notice: Copyright 2026 Yanjun Chen (https://yanjunchen.me)
 PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/noncommercial/1.0.0
 SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 */

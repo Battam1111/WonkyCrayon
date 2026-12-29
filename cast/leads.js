@@ -1,5 +1,5 @@
 /*!
-Wonky Crayon, the two leads. Copyright 2026 Yanjun Chen (https://battam1111.github.io)
+Wonky Crayon, the two leads. Copyright 2026 Yanjun Chen (https://yanjunchen.me)
 CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/
 SPDX-License-Identifier: CC-BY-NC-ND-4.0
 */

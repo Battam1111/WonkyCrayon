@@ -10,7 +10,7 @@ with them, for anything that is not commercial; schools, universities and public
 copy from you must get that text, or [its address](https://polyformproject.org/licenses/noncommercial/1.0.0), and this line
 with it:
 
-Required Notice: Copyright 2026 Yanjun Chen (https://battam1111.github.io)
+Required Notice: Copyright 2026 Yanjun Chen (https://yanjunchen.me)
 
 ## The characters and the pictures
 
@@ -32,4 +32,4 @@ Wonky Crayon and 歪蜡笔 are what I call my drawings. No license here lets you
 The letters are ZCOOL KuaiLe and Noto Sans SC, both under the SIL Open Font License 1.1. They are not in this repository: the
 examples fetch them from Google Fonts.
 
-For any other use, ask me first. My address is on [my home page](https://battam1111.github.io).
+For any other use, ask me first. My address is on [my home page](https://yanjunchen.me).

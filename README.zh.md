@@ -2,7 +2,7 @@
 
 <img src="gallery/wonky.webp" width="1000" alt="一个人写下「正」字，「不」从天上掉下来压在它头上，把它压歪了：合起来就是「歪」。蓝点在旁边看着。">
 
-黑卡纸上的蜡笔画，线条故意画歪，全用程序画。我的短片、封面、文章配图，还有[个人主页](https://battam1111.github.io/zh/)上那些小角色，都是这么画出来的。
+黑卡纸上的蜡笔画，线条故意画歪，全用程序画。我的短片、封面、文章配图，还有[个人主页](https://yanjunchen.me/zh/)上那些小角色，都是这么画出来的。
 
 名字来自「歪」这个字：一个「不」，压在「正」上面。
 
@@ -24,7 +24,7 @@ English: [README.md](README.md)
 
 <img src="gallery/films.zh.jpg" width="1000" alt="十支短片的封面，上面两行大字，下面一出蜡笔戏。">
 
-[八篇文章](https://battam1111.github.io/zh/blog/)、一篇论文和一个 RL 引擎，各做成了一支竖屏短片，中英各一版。第一支 2026 年 12 月 26 日发出。
+[九篇文章](https://yanjunchen.me/zh/blog/)、一篇论文和一个 RL 引擎，各做成了一支竖屏短片，中英各一版。第一支 2026 年 12 月 26 日发出。
 
 ## 代码
 
@@ -43,7 +43,7 @@ English: [README.md](README.md)
 | [`src/still.js`](src/still.js) | 静态图：柱子、箭头、大字 |
 | [`src/page.js`](src/page.js) | 网页上的画，底是透明的，明暗两种页面都能放 |
 | [`cast/leads.js`](cast/leads.js) | 两个主角：`ren` 是人，`agent` 是 AI |
-| [`cast/essays.js`](cast/essays.js) | 另外十三个角色，多数是一个动作讲完一篇文章 |
+| [`cast/essays.js`](cast/essays.js) | 另外十四个角色，多数是一个动作讲完一篇文章 |
 
 片子只由时刻决定：同一刻永远画出同一张，所以能在网页里直接放，也能一帧帧导出来。
 

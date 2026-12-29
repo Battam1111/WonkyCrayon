@@ -3,7 +3,7 @@
 <img src="gallery/wonky.webp" width="1000" alt="A person writes the character 正, straight. The character 不, not, falls on it and pushes it over: together they are 歪, crooked. A blue dot has been watching.">
 
 Crayon on black card, crooked on purpose, drawn by code. It is how I draw the films, the covers and the figures of my
-essays, and the small characters on [my home page](https://battam1111.github.io).
+essays, and the small characters on [my home page](https://yanjunchen.me).
 
 The name is the character 歪, "crooked": 不, "not", sitting on 正, "straight".
 
@@ -27,7 +27,7 @@ The whole guide is in [STYLE.md](STYLE.md), in Chinese.
 
 <img src="gallery/films.jpg" width="1000" alt="The covers of ten short films, each with its title over a scene in crayon.">
 
-Eight of [my essays](https://battam1111.github.io/blog/), a paper and an RL engine as short vertical films, in English and
+Nine of [my essays](https://yanjunchen.me/blog/), a paper and an RL engine as short vertical films, in English and
 in Chinese. The first went out on 26 December 2026.
 
 ## The code
@@ -47,7 +47,7 @@ Plain JavaScript, with nothing to install and nothing to build. Three pages draw
 | [`src/still.js`](src/still.js) | still pictures: columns, arrows, titles |
 | [`src/page.js`](src/page.js) | drawings on a web page, transparent, for either theme |
 | [`cast/leads.js`](cast/leads.js) | the two leads: `ren`, the person, and `agent`, the AI |
-| [`cast/essays.js`](cast/essays.js) | thirteen more, most of them an essay in one gesture |
+| [`cast/essays.js`](cast/essays.js) | fourteen more, most of them an essay in one gesture |
 
 A film is one function of time. The same moment always gives the same frame, so it can play in a page or be written out
 frame by frame:
