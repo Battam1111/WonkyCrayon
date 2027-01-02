@@ -69,7 +69,7 @@ play();
 源码公开，能看能学，但不是开源软件：这个仓里的东西都不许拿去赚钱。© 2026 Yanjun Chen。简单说（全文见 [LICENSE.md](LICENSE.md)）：
 
 - **画法的代码**（`src/`、`examples/`）：[PolyForm Noncommercial 1.0.0](LICENSES/PolyForm-Noncommercial-1.0.0.txt)。能看、能学、能拿来画你自己的东西，个人和学校都能用；不许商用，转给别人时要带上署名那一行。
-- **角色和成品**（`cast/`、`gallery/`，以及用这些角色画出来的一切）：[CC BY-NC-ND 4.0](LICENSES/CC-BY-NC-ND-4.0.txt)。可以原样转发，要写明出处；不许改，不许商用。
+- **角色和成品**（`cast/`、`gallery/`，以及用这些角色画出来的一切）：[CC BY-NC-ND 4.0](LICENSES/CC-BY-NC-ND-4.0.txt)。可以原样转发，要写明出处；改过的不要公开分享，不许商用。
 - **名字**「歪蜡笔」和 Wonky Crayon 不授权。
 
 这里不收别人写的代码。哪里坏了，欢迎提 issue 告诉我。
