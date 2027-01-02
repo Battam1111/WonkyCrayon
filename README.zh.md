@@ -43,7 +43,7 @@ English: [README.md](README.md)
 | [`src/still.js`](src/still.js) | 静态图：柱子、箭头、大字 |
 | [`src/page.js`](src/page.js) | 网页上的画，底是透明的，明暗两种页面都能放 |
 | [`cast/leads.js`](cast/leads.js) | 两个主角：`ren` 是人，`agent` 是 AI |
-| [`cast/essays.js`](cast/essays.js) | 另外十六个角色，多数是一个动作讲完一篇文章 |
+| [`cast/essays.js`](cast/essays.js) | 另外十七个角色，多数是一个动作讲完一篇文章 |
 
 片子只由时刻决定：同一刻永远画出同一张，所以能在网页里直接放，也能一帧帧导出来。
 
